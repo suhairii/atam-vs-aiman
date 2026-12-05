@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120d22" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>ATAM vs AIMAN — Sci-Fi Toon Brawl</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b1422'/%3E%3Cpolygon points='35 8 14 36 31 36 28 56 50 28 33 28 35 8' fill='%23ffe066'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -22,18 +24,21 @@
       <div class="top-actions">
         <button id="btnSwitchChar" class="mini-btn" title="Ganti Karakter P1">
           <svg class="ico-sm" viewBox="0 0 24 24"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
-          <span>Ganti Karakter</span>
+          <span class="lbl-hide-xs">Ganti</span>
         </button>
         <button id="btnNextArena" class="mini-btn" title="Ganti Arena Sci-Fi">
           <svg class="ico-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-22 12 12)"/></svg>
-          <span>Ganti Arena</span>
+          <span class="lbl-hide-xs">Arena</span>
         </button>
         <button id="btnSound" class="mini-btn" title="Suara On/Off">
           <svg class="ico-sm" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a9 9 0 010 14"/></svg>
         </button>
+        <button id="btnFullscreen" class="mini-btn" title="Layar Penuh">
+          <svg class="ico-sm" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        </button>
         <button id="btnTopMenu" class="mini-btn" title="Kembali ke Menu">
           <svg class="ico-sm" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-          <span>Menu</span>
+          <span class="lbl-hide-xs">Menu</span>
         </button>
       </div>
     </header>
@@ -91,28 +96,30 @@
           <div class="menu-card">
             <div>
               <h1 class="menu-title">ATAM vs AIMAN</h1>
-              <p class="menu-sub">Sci-Fi Toon Brawl &bull; Gaya Animasi YT Shorts Interaktif!</p>
+              <p class="menu-sub">Sci-Fi Toon Brawl &bull; Skill, Combo &amp; Gaya Bertarung Unik!</p>
             </div>
 
             <div class="section-label">1. Pilih Karakter Kamu (P1)</div>
             <div class="char-grid">
               <button class="char-card atam active" data-char="atam">
                 <span class="c-name">ATAM</span>
-                <span class="c-desc">Baju Oren &bull; Topi Mercy Miring</span>
-                <span class="c-ulti">ULTI: TURBO MERCY BLAST</span>
+                <span class="c-desc">Baju Oren Baggy &bull; Cepat &amp; Slide Kick</span>
+                <span class="c-skill">SKILL: CAP BOOMERANG (Lempar Topi!)</span>
+                <span class="c-ulti">ULTI: TURBO MERCY RUSH</span>
               </button>
               <button class="char-card aiman" data-char="aiman">
                 <span class="c-name">AIMAN</span>
-                <span class="c-desc">Baju Hitam &bull; Rambut Ikal &amp; Gelang</span>
-                <span class="c-ulti">ULTI: VOID PLASMA SURGE</span>
+                <span class="c-desc">Baju Hitam Bidang &bull; Palm &amp; High Kick</span>
+                <span class="c-skill">SKILL: VOID BLINK (Teleport Belakang!)</span>
+                <span class="c-ulti">ULTI: VOID ORBITAL BEAM</span>
               </button>
             </div>
 
             <div class="section-label">2. Pilih Mode Main</div>
             <div class="pill-row">
               <button class="pill-btn active" data-mode="1p">1P vs AI</button>
-              <button class="pill-btn" data-mode="2p">2P Lokal (1 Keyboard)</button>
-              <button class="pill-btn" data-mode="sandbox">Free Brawl (Bebas Latihan)</button>
+              <button class="pill-btn" data-mode="2p">2P Lokal</button>
+              <button class="pill-btn" data-mode="sandbox">Free Brawl</button>
             </div>
 
             <div id="diffRow" class="pill-row">
@@ -144,58 +151,75 @@
       </div>
     </main>
 
-    <!-- Always-Accessible On-Screen Fighting Gamepad Controls -->
+    <!-- Ergonomic Mobile & Desktop On-Screen Arcade Controls -->
     <section class="controls-deck" aria-label="Tombol Kontrol Game">
-      <!-- Left: Movement, Jump, Dash -->
-      <div class="ctrl-group">
-        <button id="btnLeft" class="arc-btn btn-move" aria-label="Jalan Kiri">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="15 5 6 12 15 19" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">KIRI</span>
-        </button>
-        <button id="btnRight" class="arc-btn btn-move" aria-label="Jalan Kanan">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="9 5 18 12 9 19" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">KANAN</span>
-        </button>
-        <button id="btnJump" class="arc-btn btn-jump" aria-label="Lompat">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="12 5 5 16 19 16" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">LOMPAT</span>
-        </button>
-        <button id="btnDash" class="arc-btn btn-dash" aria-label="Dash">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">DASH</span>
-        </button>
+      <div id="mobileTipBar" class="mobile-tip-bar">
+        <span id="mobileSkillHint">ATAM: Geser Kiri/Kanan &bull; TOPI = Lempar Topi &bull; ULTI = Turbo Rush</span>
+        <span class="rotate-hint">Putar HP Landscape untuk Layar Penuh!</span>
+      </div>
+      <div class="controls-row">
+      <!-- Left Cluster: Touch-Slide Move Rocker + Jump & Dash -->
+      <div class="ctrl-cluster left-cluster">
+        <div id="movePad" class="move-rocker" aria-label="Geser Kiri atau Kanan">
+          <button id="btnLeft" class="arc-btn btn-move rocker-half" type="button" aria-label="Jalan Kiri">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="15 5 6 12 15 19" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">KIRI</span>
+          </button>
+          <button id="btnRight" class="arc-btn btn-move rocker-half" type="button" aria-label="Jalan Kanan">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="9 5 18 12 9 19" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">KANAN</span>
+          </button>
+        </div>
+        <div class="sub-row">
+          <button id="btnJump" class="arc-btn btn-jump" type="button" aria-label="Lompat">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="12 5 5 16 19 16" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">LOMPAT</span>
+          </button>
+          <button id="btnDash" class="arc-btn btn-dash" type="button" aria-label="Dash">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="13 2 4 14 12 14 11 22 20 10 12 10 13 2" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">DASH</span>
+          </button>
+        </div>
       </div>
 
-      <!-- Center Keyboard Quick Legend (visible on desktop) -->
+      <!-- Center Keyboard Quick Legend (Desktop only) -->
       <div class="key-legend">
-        <div><b>P1:</b> A/D Gerak &bull; W/Spasi Lompat &bull; E/Shift Dash</div>
-        <div><b>Serang:</b> F Pukul (3x Combo) &bull; G Tendang &bull; H Blok/Parry &bull; R Ulti &bull; T Emote</div>
-        <div id="p2KeyHint" style="display:none; color:#7dd3fc;"><b>P2:</b> Panah Gerak &bull; M Dash &bull; J Pukul &bull; K Tendang &bull; L Blok &bull; U Ulti &bull; O Emote</div>
+        <div><b>P1:</b> A/D Gerak &bull; W/Spasi Lompat 2x &bull; E/Shift Dash</div>
+        <div><b>Serang:</b> F Pukul (3x) &bull; G Tendang &bull; Q Skill Unik &bull; H Blok &bull; R Ulti &bull; T Emote</div>
+        <div id="p2KeyHint" style="display:none; color:#7dd3fc;"><b>P2:</b> Panah Gerak &bull; M Dash &bull; J Pukul &bull; K Tendang &bull; I Skill &bull; L Blok &bull; U Ulti &bull; O Emote</div>
       </div>
 
-      <!-- Right: Combat Actions -->
-      <div class="ctrl-group">
-        <button id="btnPunch" class="arc-btn btn-punch" aria-label="Pukul">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4" fill="currentColor"/><path d="M8 8V6a2 2 0 014 0v2M12 8V5a2 2 0 014 0v3M16 8V7a2 2 0 013 1v2"/></svg></span>
-          <span class="btn-lbl">PUKUL</span>
-        </button>
-        <button id="btnKick" class="arc-btn btn-kick" aria-label="Tendang">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><path d="M5 17l7-5 7-4"/><path d="M12 12l6 4"/><circle cx="19" cy="8" r="2.5" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">TENDANG</span>
-        </button>
-        <button id="btnBlock" class="arc-btn btn-block" aria-label="Blokir">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">BLOK</span>
-        </button>
-        <button id="btnSpecial" class="arc-btn btn-ulti" aria-label="Jurus Ulti">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">ULTI</span>
-          <span class="btn-sub">35%</span>
-        </button>
-        <button id="btnTaunt" class="arc-btn btn-taunt" aria-label="Emote">
-          <span class="btn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor"/></svg></span>
-          <span class="btn-lbl">EMOTE</span>
-        </button>
+      <!-- Right Cluster: Combat Buttons (2 rows on mobile, 1 row on desktop) -->
+      <div class="ctrl-cluster right-cluster">
+        <div class="action-grid">
+          <button id="btnPunch" class="arc-btn btn-punch" type="button" aria-label="Pukul">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="4" fill="currentColor"/><path d="M8 8V6a2 2 0 014 0v2M12 8V5a2 2 0 014 0v3M16 8V7a2 2 0 013 1v2"/></svg></span>
+            <span class="btn-lbl">PUKUL</span>
+          </button>
+          <button id="btnKick" class="arc-btn btn-kick" type="button" aria-label="Tendang">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><path d="M5 17l7-5 7-4"/><path d="M12 12l6 4"/><circle cx="19" cy="8" r="2.5" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">TENDANG</span>
+          </button>
+          <button id="btnSkill" class="arc-btn btn-skill skill-ready skill-atam" type="button" aria-label="Skill Unik">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v8l5 3"/></svg></span>
+            <span class="btn-lbl">TOPI</span>
+            <span class="btn-sub">SIAP</span>
+          </button>
+          <button id="btnBlock" class="arc-btn btn-block" type="button" aria-label="Blokir">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">BLOK</span>
+          </button>
+          <button id="btnSpecial" class="arc-btn btn-ulti" type="button" aria-label="Jurus Ulti">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><polygon points="12 2 14.9 8.6 22 9.3 16.6 14 18.2 21 12 17.3 5.8 21 7.4 14 2 9.3 9.1 8.6 12 2" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">ULTI</span>
+            <span class="btn-sub">40%</span>
+          </button>
+          <button id="btnTaunt" class="arc-btn btn-taunt" type="button" aria-label="Emote">
+            <span class="btn-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 3 4 3 4-3 4-3"/><circle cx="9" cy="9.5" r="1.2" fill="currentColor"/><circle cx="15" cy="9.5" r="1.2" fill="currentColor"/></svg></span>
+            <span class="btn-lbl">EMOTE</span>
+          </button>
+        </div>
+      </div>
       </div>
     </section>
   </div>

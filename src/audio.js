@@ -95,6 +95,26 @@ class SoundEngine {
     this._tone('triangle', 520, 180, 0.12, 0.14);
   }
 
+  playBoomerang() {
+    this.unlock();
+    this._tone('sine', 420, 980, 0.10, 0.16, 0);
+    this._tone('sine', 980, 380, 0.12, 0.14, 0.09);
+    this._noise(0.16, 0.14, 2100);
+  }
+
+  playBlink() {
+    this.unlock();
+    this._tone('sawtooth', 1200, 260, 0.12, 0.20, 0);
+    this._tone('triangle', 320, 1480, 0.14, 0.18, 0.08);
+  }
+
+  playBeam() {
+    this.unlock();
+    this._tone('sawtooth', 140, 620, 0.20, 0.24, 0);
+    this._tone('square', 780, 95, 0.48, 0.32, 0.16);
+    this._noise(0.45, 0.34, 1400);
+  }
+
   playTaunt() {
     this.unlock();
     this._tone('triangle', 380, 520, 0.08, 0.16, 0);
