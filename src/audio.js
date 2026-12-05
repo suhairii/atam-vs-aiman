@@ -1,9 +1,32 @@
-// audio.js — Zero-dependency Procedural Sci-Fi Cartoon SFX Engine (Web Audio API)
+// audio.js — Pro Battle Audio Engine: Google AI Studio Voiceovers + Arcade BGM Synth + Procedural SFX
+
+const VOICE_IDS = [
+  'atam_intro', 'atam_skill', 'atam_ulti', 'atam_taunt', 'atam_win',
+  'aiman_intro', 'aiman_skill', 'aiman_ulti', 'aiman_taunt', 'aiman_win',
+  'ann_fight', 'ann_ulti', 'ann_ko', 'ann_atam_win', 'ann_aiman_win',
+];
 
 class SoundEngine {
   constructor() {
     this.ctx = null;
     this.muted = false;
+    this.bgmOn = true;
+    this.bgmTimer = null;
+    this.bgmStep = 0;
+    this.voices = {};
+    this.activeFighterVoice = null;
+    this.activeAnnVoice = null;
+    this._preloadVoices();
+  }
+
+  _preloadVoices() {
+    if (typeof Audio === 'undefined') return;
+    for (const id of VOICE_IDS) {
+      const a = new Audio(`./assets/voices/${id}.mp3`);
+      a.preload = 'auto';
+      a.volume = id.startsWith('ann_') ? 0.95 : 0.92;
+      this.voices[id] = a;
+    }
   }
 
   unlock() {
@@ -18,7 +41,95 @@ class SoundEngine {
 
   toggleMute() {
     this.muted = !this.muted;
+    if (this.muted) {
+      this.stopBGM();
+      if (this.activeFighterVoice) this.activeFighterVoice.pause();
+      if (this.activeAnnVoice) this.activeAnnVoice.pause();
+    } else {
+      this.startBGM();
+    }
     return this.muted;
+  }
+
+  // —— Google AI Studio Expressive Voiceover Playback ——
+  playVoice(id, { delayMs = 0, isAnnouncer = false } = {}) {
+    if (this.muted) return;
+    const trigger = () => {
+      if (this.muted) return;
+      const base = this.voices[id];
+      if (!base) return;
+      try {
+        if (isAnnouncer) {
+          if (this.activeAnnVoice) { this.activeAnnVoice.pause(); this.activeAnnVoice.currentTime = 0; }
+          this.activeAnnVoice = base;
+        } else {
+          if (this.activeFighterVoice) { this.activeFighterVoice.pause(); this.activeFighterVoice.currentTime = 0; }
+          this.activeFighterVoice = base;
+        }
+        base.currentTime = 0;
+        base.play().catch(() => {});
+      } catch (_) {}
+    };
+    if (delayMs > 0) setTimeout(trigger, delayMs);
+    else trigger();
+  }
+
+  // —— Dynamic Sci-Fi Arcade Battle BGM (138 BPM Synthwave Groove) ——
+  startBGM() {
+    if (this.muted || !this.bgmOn || this.bgmTimer) return;
+    this.unlock();
+    const bassLine = [110, 110, 130.8, 110, 146.8, 130.8, 98, 110, 110, 110, 164.8, 146.8, 130.8, 110, 98, 130.8];
+    const leadLine = [440, 0, 523.2, 659.2, 587.3, 0, 523.2, 440, 392, 0, 440, 523.2, 659.2, 587.3, 523.2, 0];
+    this.bgmTimer = setInterval(() => {
+      if (this.muted || !this.ctx || this.ctx.state !== 'running') return;
+      const step = this.bgmStep++ % 16;
+      const now = this.ctx.currentTime;
+      // Punchy kick on beats 0,4,8,12
+      if (step % 4 === 0) {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(125, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.09);
+        g.gain.setValueAtTime(0.085, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+        osc.connect(g).connect(this.ctx.destination);
+        osc.start(now); osc.stop(now + 0.12);
+      }
+      // Driving synth bass
+      const bf = bassLine[step];
+      const bOsc = this.ctx.createOscillator();
+      const bFlt = this.ctx.createBiquadFilter();
+      const bG = this.ctx.createGain();
+      bOsc.type = 'sawtooth';
+      bOsc.frequency.setValueAtTime(bf, now);
+      bFlt.type = 'lowpass';
+      bFlt.frequency.setValueAtTime(480, now);
+      bG.gain.setValueAtTime(0.036, now);
+      bG.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      bOsc.connect(bFlt).connect(bG).connect(this.ctx.destination);
+      bOsc.start(now); bOsc.stop(now + 0.15);
+
+      // Arcade lead arp
+      const lf = leadLine[step];
+      if (lf > 0) {
+        const lOsc = this.ctx.createOscillator();
+        const lG = this.ctx.createGain();
+        lOsc.type = 'triangle';
+        lOsc.frequency.setValueAtTime(lf, now);
+        lG.gain.setValueAtTime(0.022, now);
+        lG.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+        lOsc.connect(lG).connect(this.ctx.destination);
+        lOsc.start(now); lOsc.stop(now + 0.14);
+      }
+    }, 109); // ~138 BPM 16th-note pulse
+  }
+
+  stopBGM() {
+    if (this.bgmTimer) {
+      clearInterval(this.bgmTimer);
+      this.bgmTimer = null;
+    }
   }
 
   _noise(dur, gain = 0.25, filterFreq = 1200) {
@@ -106,6 +217,13 @@ class SoundEngine {
     this.unlock();
     this._tone('sawtooth', 1200, 260, 0.12, 0.20, 0);
     this._tone('triangle', 320, 1480, 0.14, 0.18, 0.08);
+  }
+
+  playTransform() {
+    this.unlock();
+    this._tone('sawtooth', 140, 960, 0.42, 0.28, 0);
+    this._tone('triangle', 440, 1320, 0.36, 0.22, 0.12);
+    this._noise(0.42, 0.28, 1600);
   }
 
   playBeam() {

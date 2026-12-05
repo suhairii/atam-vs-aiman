@@ -58,7 +58,7 @@
                 <span id="p1Name" class="fighter-name">ATAM (P1)</span>
                 <div class="round-pips"><span id="p1R1" class="pip"></span><span id="p1R2" class="pip"></span></div>
               </div>
-              <div class="hp-track"><div id="p1HpFill" class="hp-fill"></div></div>
+              <div class="hp-track"><div id="p1HpLag" class="hp-lag"></div><div id="p1HpFill" class="hp-fill"></div></div>
               <div class="energy-track"><div id="p1EnergyFill" class="energy-fill"></div></div>
               <div id="p1Combo" class="combo-badge hidden">2x COMBO!</div>
             </div>
@@ -78,7 +78,7 @@
                 <span id="p2Name" class="fighter-name">AIMAN (AI)</span>
                 <div class="round-pips"><span id="p2R1" class="pip"></span><span id="p2R2" class="pip"></span></div>
               </div>
-              <div class="hp-track"><div id="p2HpFill" class="hp-fill"></div></div>
+              <div class="hp-track"><div id="p2HpLag" class="hp-lag"></div><div id="p2HpFill" class="hp-fill"></div></div>
               <div class="energy-track"><div id="p2EnergyFill" class="energy-fill"></div></div>
               <div id="p2Combo" class="combo-badge hidden">2x COMBO!</div>
             </div>
@@ -89,6 +89,20 @@
         <div id="centerBanner" class="center-banner hidden">
           <div id="bannerTitle" class="banner-title">RONDE 1</div>
           <div id="bannerSub" class="banner-sub">ATAM vs AIMAN</div>
+        </div>
+
+        <!-- Cinematic Ultimate Awakening Cut-In Banner! -->
+        <div id="cutInOverlay" class="cutin-overlay hidden">
+          <div class="cutin-bar">
+            <div class="cutin-portrait-wrap">
+              <canvas id="cutInPortrait" width="140" height="140"></canvas>
+            </div>
+            <div class="cutin-text">
+              <div class="cutin-kicker">ULTIMATE AWAKENING!</div>
+              <div id="cutInName" class="cutin-name">OVERDRIVE TURBO FORM</div>
+              <div id="cutInSub" class="cutin-sub">ATAM AWAKENED — OVERDRIVE TURBO RUSH!</div>
+            </div>
+          </div>
         </div>
 
         <!-- Title / Character Select Overlay -->
@@ -102,16 +116,26 @@
             <div class="section-label">1. Pilih Karakter Kamu (P1)</div>
             <div class="char-grid">
               <button class="char-card atam active" data-char="atam">
-                <span class="c-name">ATAM</span>
-                <span class="c-desc">Baju Oren Baggy &bull; Cepat &amp; Slide Kick</span>
+                <div class="card-head">
+                  <div class="card-avatar"><canvas id="menuAtamPreview" width="76" height="76"></canvas></div>
+                  <div class="card-meta">
+                    <span class="c-name">ATAM</span>
+                    <span class="c-desc">Baju Oren &bull; Cepat &amp; Slide Kick</span>
+                  </div>
+                </div>
                 <span class="c-skill">SKILL: CAP BOOMERANG (Lempar Topi!)</span>
-                <span class="c-ulti">ULTI: TURBO MERCY RUSH</span>
+                <span class="c-ulti">ULTI: BERUBAH OVERDRIVE TURBO!</span>
               </button>
               <button class="char-card aiman" data-char="aiman">
-                <span class="c-name">AIMAN</span>
-                <span class="c-desc">Baju Hitam Bidang &bull; Palm &amp; High Kick</span>
+                <div class="card-head">
+                  <div class="card-avatar"><canvas id="menuAimanPreview" width="76" height="76"></canvas></div>
+                  <div class="card-meta">
+                    <span class="c-name">AIMAN</span>
+                    <span class="c-desc">Baju Hitam &bull; Palm &amp; High Kick</span>
+                  </div>
+                </div>
                 <span class="c-skill">SKILL: VOID BLINK (Teleport Belakang!)</span>
-                <span class="c-ulti">ULTI: VOID ORBITAL BEAM</span>
+                <span class="c-ulti">ULTI: BERUBAH VOID EMPEROR!</span>
               </button>
             </div>
 
